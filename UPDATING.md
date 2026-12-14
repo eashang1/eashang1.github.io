@@ -39,7 +39,17 @@ style.css       styling, including dark mode
 nav.js          highlights the current tab
 papers/         paper PDFs
 images/         one figure per research paper
-resume/         resume.pdf, linked as CV
+resume/         resume.tex and the resume.pdf built from it, linked as CV
 profile.jpg     photo
 favicon.svg     tab icon
 ```
+
+## Updating the resume
+
+The CV is built from `resume/resume.tex`. Edit it on Overleaf (pdfLaTeX) or locally, then replace `resume/resume.pdf` with the new PDF. Locally, [Tectonic](https://tectonic-typesetting.github.io/) builds it in one step:
+
+```
+cd resume && tectonic resume.tex
+```
+
+Keep it to one page; check with `pdfinfo resume.pdf | grep Pages`.

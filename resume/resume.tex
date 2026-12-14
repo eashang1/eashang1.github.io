@@ -1,0 +1,172 @@
+\documentclass[a4paper,20pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=MidnightBlue, linkcolor=MidnightBlue}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.530in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.45in}
+\addtolength{\textheight}{1in}
+
+\urlstyle{rm}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-10pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1}{: #2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeItemWithoutTitle}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{#3} & \textit{#4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-3pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-----------------------------
+%%%%%%  CV STARTS HERE  %%%%%%
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{{\LARGE Eashan Gandotra}} & Email: \href{mailto:eashang1@gmail.com}{eashang1@gmail.com}\\
+  \href{https://eashang1.github.io/#home}{Website: eashang1.github.io/} \\
+  \href{https://www.linkedin.com/in/eashan-gandotra}{LinkedIn: www.linkedin.com/in/eashan-gandotra} \\
+  \href{https://github.com/eashang1}{Github: github.com/eashang1} \\
+  \\
+\end{tabular*}
+
+\vspace{-5pt}
+\section{Experience}
+  \resumeSubHeadingListStart
+  \resumeSubheading
+        {Chicago Trading Company}{Chicago, IL}
+        {Quantitative Researcher}{October 2024 - Present}
+    \begin{itemize}
+        \item Build and maintain production numerical models in C++, optimizing for computational performance and stability
+        \item Develop automated model calibration pipelines in Python using optimization and curve-fitting algorithms
+        \item Design predictive models using time series analysis, statistical learning, and feature engineering
+        \item Implement data pipelines and monitoring frameworks to track model performance in production
+    \end{itemize}
+\vspace{-5pt}
+    \resumeSubheading
+        {Chicago Trading Company}{Chicago, IL}
+        {Quant Trading Analyst}{August 2023 - October 2024}
+    \begin{itemize}
+        \item Developed optimization algorithms for combinatorial matching problems
+        \item Completed internal coursework in statistics, data science, and predictive modeling
+    \end{itemize}
+\vspace{-5pt}
+  \resumeSubheading
+        {Chicago Trading Company}{Chicago, IL}
+        {Quant Trading Analyst Intern}{May 2022 - August 2022}
+    \begin{itemize}
+        \item Built Python application for modeling correlation dynamics between related financial instruments
+        \item Won company hackathon award for developing neural network models to identify predictive signals in sports data
+    \end{itemize}
+\resumeSubHeadingListEnd
+
+%-----------RESEARCH-----------------
+\vspace{-5pt}
+\section{Research}
+\resumeSubHeadingListStart
+\resumeSubItem{What Is Driving the Agent? (Apart Research hackathon, December 2026)}{With Alexandre Hayderi and Tarun Trivedi. Trained linear probes on a coding agent's activations to predict which prompt injections it would obey (AUROC 0.76), matching a replay baseline where a Claude Opus 5.5 monitor performed at chance. Released a labeled dataset of 10,100 agent episodes.}
+\vspace{2pt}
+\resumeSubItem{Beyond Pairs: Detecting Colluding Groups of Agents (Apart Research sprint, 2026)}{With Tarun Trivedi. Designed GroupScan, a statistical test that detects colluding groups of agents from their moves, finding a five-seller LLM cartel that pairwise methods missed.}
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------------
+\vspace{-5pt}
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Georgia Institute of Technology}{Atlanta, GA}
+      {B.S. in Mathematics, Minor in Computing and Intelligence}{August 2019 - May 2023}
+      {\scriptsize \textit{ \footnotesize{\newline{}\textbf{GPA:} 3.96, Dean's List all semesters}}}
+    \resumeSubheading
+      {Budapest Semesters in Mathematics}{Budapest, Hungary}
+      {Research-oriented coursework in game theory, combinatorics, and geometry}{Spring 2022}
+    \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------------
+\vspace{-5pt}
+\section{Projects \& Writing}
+\resumeSubHeadingListStart
+\resumeSubItem{Physics-Informed Neural Networks for PDEs}{Implementing PINNs to solve diffusion equations, validated against custom finite difference solver. Exploring transfer learning from options pricing to the heat equation. \href{https://github.com/eashang1/pinn-diffusion-pde}{github.com/eashang1/pinn-diffusion-pde}}
+\vspace{2pt}
+\resumeSubItem{Mathematical Writing}{Expository papers on statistical learning, Ramanujan's summation, and olympiad inequalities. Available at \href{https://eashang1.github.io/}{eashang1.github.io}}
+\vspace{2pt}
+\resumeSubItem{Game AI \& Adversarial Agents}{Top 100 (of 50,000+) agents for Terminal competition using tree search, dynamic programming, and heuristic optimization}
+\vspace{2pt}
+\resumeSubItem{de Bruijn Sequence Card Magic}{Web application for combinatorial card magic using de Bruijn sequences. Advised by Dr. Matt Baker. Demo: \href{https://eashang1.github.io/a_stuck_wizard/}{eashang1.github.io/a\_stuck\_wizard}}
+\resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------------
+\vspace{-5pt}
+\section{Technical Skills}
+\resumeSubHeadingListStart
+\resumeSubItem{Languages}{Python, C++, SQL}
+\resumeSubItem{ML \& Data Science}{PyTorch, scikit-learn, pandas, NumPy, time series analysis, regression, tree-based methods, feature engineering}
+\resumeSubItem{Tools}{Git, Linux, Jenkins, \LaTeX}
+\resumeSubItem{Foundations}{Numerical methods, optimization, probability, statistics, linear algebra, algorithms}
+\resumeSubHeadingListEnd
+
+%-----------Awards-----------------
+\vspace{-5pt}
+\section{Honors and Awards}
+\resumeSubHeadingListStart
+\resumeSubItem{William Lowell Putnam Exam}{Top 500 (2020), top 1000 (2019, 2021, 2022) on premier undergraduate mathematics competition}
+\vspace{2pt}
+\resumeSubItem{ICPC North American Championship}{Competed on Georgia Tech's top undergraduate competitive programming team}
+\vspace{2pt}
+\resumeSubItem{Competitive Programming}{500+ problems on Codeforces (peak rating: 1898), 500+ on Art of Problem Solving}
+\vspace{2pt}
+\resumeSubItem{AIME Qualifier}{Top 2.5\% on AMC 12, scored 75th percentile on AIME}
+\resumeSubHeadingListEnd
+
+\end{document}
