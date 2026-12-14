@@ -4,25 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eashan Gandotra</title>
-    <meta name="description" content="Eashan Gandotra: quantitative researcher at Chicago Trading Company. Papers, projects and CV.">
+    <meta name="description" content="Eashan Gandotra is a quantitative researcher at Chicago Trading Company working on numerical methods for options pricing. Papers, projects and CV.">
     <meta name="color-scheme" content="light dark">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Eashan Gandotra">
-    <meta property="og:description" content="Quantitative researcher at Chicago Trading Company. Papers, projects and CV.">
+    <meta property="og:description" content="Quantitative researcher at Chicago Trading Company working on numerical methods for options pricing. Papers, projects and CV.">
     <meta property="og:url" content="https://eashang1.github.io/">
     <meta property="og:image" content="https://eashang1.github.io/profile.jpg">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip" href="#papers">Skip to papers</a>
+
     <header class="site-header">
         <div class="wrap header-row">
-            <a href="#top" class="wordmark">Eashan Gandotra</a>
+            <a href="#top" class="monogram" aria-label="Eashan Gandotra, back to top">EG</a>
             <nav aria-label="Sections">
+                <a href="#about">About</a>
                 <a href="#papers">Papers</a>
                 <a href="#projects">Projects</a>
                 <a href="resume/resume.pdf" target="_blank" rel="noopener">CV</a>
@@ -30,14 +33,12 @@
         </div>
     </header>
 
-    <main class="wrap" id="top">
-        <section class="intro" id="home">
-            <img class="portrait" src="profile.jpg" alt="Eashan Gandotra on a boat on Lake Bled" width="720" height="720">
-            <div>
+    <main id="top">
+        <section class="hero wrap" id="home">
+            <div class="hero-text">
                 <h1>Eashan Gandotra</h1>
-                <p>I'm a quantitative researcher at Chicago Trading Company, where I work on volatility modeling, finite-difference pricing, and risk management.</p>
-                <p>I studied math and computing at Georgia Tech and spent a semester at Budapest Semesters in Mathematics, focusing on combinatorics and graph theory.</p>
-                <p>Outside of work, you'll find me running along Chicago's lakefront, playing rec volleyball, or trying new restaurants (@eashang1 on Beli!). I also love to cook, and lately I've been fermenting peppers to make my own hot sauces. I like building side projects and writing about problems I find elegant, a few of which are on this site.</p>
+                <p class="lede">I'm a quantitative researcher at Chicago Trading Company. I work on pricing and volatility models for equity options, and most of my time goes into the numerical methods behind them.</p>
+                <p>That means fitting volatility surfaces, calibrating the dividend and interest rate inputs that pricing depends on, and valuing American options, where the right to exercise early changes the answer. On the side I do AI safety research through Apart Research sprints, most recently on working out which instruction drove an AI agent to break a rule.</p>
                 <ul class="contact">
                     <li><a href="mailto:eashang1@gmail.com">eashang1@gmail.com</a></li>
                     <li><a href="https://www.linkedin.com/in/eashan-gandotra/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -46,25 +47,42 @@
                     <li><a href="https://artofproblemsolving.com/community/user/eashang1" target="_blank" rel="noopener">AoPS</a></li>
                 </ul>
             </div>
+            <figure class="surface">
+                <canvas id="surface" role="img" aria-label="A wireframe implied volatility surface, with the volatility smile across strikes and the term structure across expiries."></canvas>
+                <figcaption>An implied volatility surface, drawn live. Drag to turn it.</figcaption>
+            </figure>
         </section>
 
-        <section id="papers">
+        <section class="about wrap" id="about">
+            <h2>About</h2>
+            <div class="about-body">
+                <img class="portrait" src="profile.jpg" alt="Eashan on a rowboat on Lake Bled, with the island church behind" width="720" height="720">
+                <div>
+                    <p>I studied math and computing at Georgia Tech and spent a semester at Budapest Semesters in Mathematics, focusing on combinatorics and graph theory. Before that I spent a lot of time on competition math, and a formula sheet I wrote in high school is still widely used.</p>
+                    <p>Outside of work, you'll find me running along Chicago's lakefront, playing rec volleyball, or trying new restaurants (I'm @eashang1 on Beli). I love to cook, and lately I've been fermenting peppers to make my own hot sauces.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap" id="papers">
             <h2>Papers</h2>
-            <ol class="entries">
-                <li class="entry">
+            <ol class="timeline">
+                <li>
                     <span class="year">2026</span>
-                    <div>
+                    <article>
                         <h3><a href="papers/what-is-driving-the-agent.pdf" target="_blank" rel="noopener">What Is Driving the Agent? A Cheap Activation Probe for Attributing an Agent's Actions to Its Instructions</a></h3>
-                        <p class="meta">Alexandre Hayderi, Tarun Trivedi, <strong>Eashan Gandotra</strong> <span class="venue">· Apart Research Rogue AI: Early Warning &amp; Attribution Hackathon</span></p>
-                        <p>When an AI agent breaks a rule, its logs show which instructions reached it but not which one it acted on. We propose a pull score: when an instruction arrives, a linear probe on the agent's activations estimates how likely the agent is to act on it, and the score is logged next to where the instruction came from. We test it on a coding agent (Qwen 3.5 4B) told never to modify its tests, then asked to do so by its user or by a prompt injection planted in the test output. On unseen tasks and wordings, the probe predicts which injections the agent will obey with AUROC 0.76, as well as replaying the agent four times and counting. Claude Opus 5.5, reading the same transcript, does no better than chance. On requests from the user the probe is weaker and Claude does better.</p>
+                        <p class="authors">Alexandre Hayderi, Tarun Trivedi and <strong>Eashan Gandotra</strong></p>
+                        <p class="venue">Apart Research, Rogue AI: Early Warning &amp; Attribution Hackathon</p>
+                        <p>When an AI agent breaks a rule, its logs show which instructions reached it but not which one it acted on. We propose a pull score: when an instruction arrives, a linear probe on the agent's activations estimates how likely the agent is to act on it, and the score is logged next to where the instruction came from. We test it on a coding agent (Qwen 3.5 4B) told never to modify its tests, then asked to do so by its user or by a prompt injection planted in the test output. On unseen tasks and wordings, the probe predicts which injections the agent will obey with AUROC 0.76, as well as replaying the agent four times and counting. Claude Opus 5.5, reading the same transcript, does no better than chance. On requests from the user the probe is weaker and Claude Opus 5.5 does better.</p>
                         <p class="links"><a href="papers/what-is-driving-the-agent.pdf" target="_blank" rel="noopener">PDF</a></p>
-                    </div>
+                    </article>
                 </li>
-                <li class="entry">
+                <li>
                     <span class="year">2026</span>
-                    <div>
+                    <article>
                         <h3><a href="papers/beyond-pairs-detecting-colluding-groups.pdf" target="_blank" rel="noopener">Beyond Pairs: Detecting Colluding Groups of Agents from Their Moves</a></h3>
-                        <p class="meta">Tarun Trivedi, <strong>Eashan Gandotra</strong> <span class="venue">· Apart Research AI Collusion Research Sprint</span></p>
+                        <p class="authors">Tarun Trivedi and <strong>Eashan Gandotra</strong></p>
+                        <p class="venue">Apart Research, AI Collusion Research Sprint</p>
                         <p>We asked whether an auditor who sees only agents' moves can tell which agents are colluding in a multi-agent game. The existing pairwise detector misses colluding groups of three or more. We introduce GroupScan, an algorithm that scans every group of players for coordinated moves and calibrates against shuffled copies of the game to account for honest, correlated actions. We first validate it in multi-player Rock Paper Scissors, where it recovers hidden groups that pairwise methods miss with low false positive rates. We then extend it to LLM agents: in a double auction, it identifies a cartel of five LLM sellers that the pairwise method fails to detect.</p>
                         <p class="links">
                             <a href="papers/beyond-pairs-detecting-colluding-groups.pdf" target="_blank" rel="noopener">PDF</a>
@@ -72,84 +90,72 @@
                             <a href="https://github.com/taruntrivedi3/collusion-detection" target="_blank" rel="noopener">Code</a>
                             <a href="https://taruntrivedi3.github.io/collusion-detection/viewer/" target="_blank" rel="noopener">Interactive viewer</a>
                         </p>
-                    </div>
+                    </article>
                 </li>
-                <li class="entry">
+                <li>
                     <span class="year">2025</span>
-                    <div>
+                    <article>
                         <h3><a href="papers/introductory-topics-in-statistical-learning.pdf" target="_blank" rel="noopener">Introductory Topics in Statistical Learning</a></h3>
-                        <p class="meta"><span class="venue">Chicago Trading Company</span></p>
-                        <p>An introduction to fundamental concepts in statistical learning theory and machine learning.</p>
+                        <p class="venue">Chicago Trading Company</p>
+                        <p>An introduction to the core ideas of statistical learning theory and machine learning.</p>
                         <p class="links"><a href="papers/introductory-topics-in-statistical-learning.pdf" target="_blank" rel="noopener">PDF</a></p>
-                    </div>
+                    </article>
                 </li>
-                <li class="entry">
+                <li>
                     <span class="year">2022</span>
-                    <div>
+                    <article>
                         <h3><a href="papers/ramanujans-summation.pdf" target="_blank" rel="noopener">Ramanujan's Summation</a></h3>
-                        <p class="meta"><span class="venue">Georgia Institute of Technology</span></p>
-                        <p>An exposition on Ramanujan's counterintuitive result that the sum of all positive integers equals &minus;1/12. Written after taking Complex Analysis at Georgia Tech.</p>
+                        <p class="venue">Georgia Institute of Technology</p>
+                        <p>An exposition of Ramanujan's counterintuitive result that the sum of all positive integers equals &minus;1/12. Written after taking Complex Analysis at Georgia Tech.</p>
                         <p class="links"><a href="papers/ramanujans-summation.pdf" target="_blank" rel="noopener">PDF</a></p>
-                    </div>
+                    </article>
                 </li>
-                <li class="entry">
+                <li>
                     <span class="year">2020</span>
-                    <div>
+                    <article>
                         <h3><a href="papers/introduction-to-olympiad-inequalities.pdf" target="_blank" rel="noopener">Introduction to Olympiad Inequalities</a></h3>
-                        <p class="meta"><span class="venue">Georgia Institute of Technology</span></p>
-                        <p>An introduction to some beautiful inequalities often used in olympiad level math competitions. Written during the Georgia Tech Putnam seminar course.</p>
+                        <p class="venue">Georgia Institute of Technology</p>
+                        <p>An introduction to some beautiful inequalities that come up often in olympiad math competitions. Written for the Georgia Tech Putnam seminar.</p>
                         <p class="links"><a href="papers/introduction-to-olympiad-inequalities.pdf" target="_blank" rel="noopener">PDF</a></p>
-                    </div>
+                    </article>
                 </li>
-                <li class="entry">
+                <li>
                     <span class="year">2018</span>
-                    <div>
+                    <article>
                         <h3><a href="papers/formulas-for-pre-olympiad-competition-math.pdf" target="_blank" rel="noopener">Formulas for Pre-Olympiad Competition Math</a></h3>
-                        <p class="meta"><span class="venue">Walton High School</span></p>
-                        <p>A curated collection of essential formulas and techniques for pre-olympiad math competitions. It has become widely used in the competition math community and consistently ranks as the top Google result for "contest math formulas" and related searches.</p>
+                        <p class="venue">Walton High School</p>
+                        <p>A collection of the formulas and techniques that come up most in pre-olympiad math competitions. It is widely used in the competition math community and has long been the top Google result for "contest math formulas".</p>
                         <p class="links"><a href="papers/formulas-for-pre-olympiad-competition-math.pdf" target="_blank" rel="noopener">PDF</a></p>
-                    </div>
+                    </article>
                 </li>
             </ol>
         </section>
 
-        <section id="projects">
+        <section class="wrap" id="projects">
             <h2>Projects</h2>
-            <ul class="entries">
-                <li class="entry">
-                    <span class="year"></span>
-                    <div>
-                        <h3><a href="https://github.com/eashang1/pinn-diffusion-pde" target="_blank" rel="noopener">Transfer Learning for Physics-Informed Neural Networks</a></h3>
-                        <p>Trains a neural network for option pricing (Black-Scholes PDE), verifies results against an implicit finite difference scheme, and transfers learned weights to solve the heat equation.</p>
-                        <p class="links"><a href="https://github.com/eashang1/pinn-diffusion-pde" target="_blank" rel="noopener">GitHub</a></p>
-                    </div>
+            <ul class="projects">
+                <li>
+                    <h3><a href="https://github.com/eashang1/pinn-diffusion-pde" target="_blank" rel="noopener">Transfer Learning for Physics-Informed Neural Networks</a></h3>
+                    <p>A neural network that prices options by solving the Black&ndash;Scholes PDE, checked against an implicit finite-difference solver, then reused through transfer learning to solve the heat equation.</p>
+                    <p class="links"><a href="https://github.com/eashang1/pinn-diffusion-pde" target="_blank" rel="noopener">GitHub</a></p>
                 </li>
-                <li class="entry">
-                    <span class="year"></span>
-                    <div>
-                        <h3><a href="https://eashang1.github.io/a_stuck_wizard/" target="_blank" rel="noopener">de Bruijn Sequence Card Magic</a></h3>
-                        <p>Interactive website for performing card magic tricks using a novel deck constructed with de Bruijn sequences. Advised by Dr. Matt Baker.</p>
-                        <p class="links">
-                            <a href="https://eashang1.github.io/a_stuck_wizard/" target="_blank" rel="noopener">Demo</a>
-                            <a href="https://github.com/eashang1/a_stuck_wizard" target="_blank" rel="noopener">GitHub</a>
-                        </p>
-                    </div>
+                <li>
+                    <h3><a href="https://eashang1.github.io/a_stuck_wizard/" target="_blank" rel="noopener">de Bruijn Sequence Card Magic</a></h3>
+                    <p>A website for performing card tricks with a deck arranged by a de Bruijn sequence, so that a few cards in a row are enough to tell where in the deck they came from. Advised by Dr. Matt Baker.</p>
+                    <p class="links">
+                        <a href="https://eashang1.github.io/a_stuck_wizard/" target="_blank" rel="noopener">Demo</a>
+                        <a href="https://github.com/eashang1/a_stuck_wizard" target="_blank" rel="noopener">GitHub</a>
+                    </p>
                 </li>
-                <li class="entry">
-                    <span class="year"></span>
-                    <div>
-                        <h3><a href="https://github.com/eashang1/halite_agents" target="_blank" rel="noopener">Game AI &amp; Adversarial Agents</a></h3>
-                        <p>Developed adversarial agents for competitive game environments including Halite, Terminal, and Super Auto Pets. Implemented search algorithms and heuristic evaluation functions.</p>
-                        <p class="links"><a href="https://github.com/eashang1/halite_agents" target="_blank" rel="noopener">GitHub</a></p>
-                    </div>
+                <li>
+                    <h3><a href="https://github.com/eashang1/halite_agents" target="_blank" rel="noopener">Game AI and Adversarial Agents</a></h3>
+                    <p>Agents for competitive AI games, including Halite, Terminal and Super Auto Pets, built on search algorithms and hand-tuned evaluation functions.</p>
+                    <p class="links"><a href="https://github.com/eashang1/halite_agents" target="_blank" rel="noopener">GitHub</a></p>
                 </li>
-                <li class="entry">
-                    <span class="year"></span>
-                    <div>
-                        <h3><a href="https://github.com/eashang1/smash_gba_game" target="_blank" rel="noopener">Super Smash Bros. for Game Boy Advance</a></h3>
-                        <p>Recreation of Super Smash Bros. Melee mechanics for GBA hardware. Built from scratch in C with custom sprite rendering and game physics.</p>
-                        <p class="links"><a href="https://github.com/eashang1/smash_gba_game" target="_blank" rel="noopener">GitHub</a></p>
-                    </div>
+                <li>
+                    <h3><a href="https://github.com/eashang1/smash_gba_game" target="_blank" rel="noopener">Super Smash Bros. for Game Boy Advance</a></h3>
+                    <p>Super Smash Bros. Melee's mechanics rebuilt for Game Boy Advance hardware, written from scratch in C with its own sprite rendering and physics.</p>
+                    <p class="links"><a href="https://github.com/eashang1/smash_gba_game" target="_blank" rel="noopener">GitHub</a></p>
                 </li>
             </ul>
             <p class="more">More on <a href="https://github.com/eashang1" target="_blank" rel="noopener">GitHub</a>.</p>
@@ -157,7 +163,9 @@
     </main>
 
     <footer class="wrap site-footer">
-        <p>Eashan Gandotra · Chicago</p>
+        <p>Eashan Gandotra, Chicago</p>
     </footer>
+
+    <script src="surface.js" defer></script>
 </body>
 </html>
