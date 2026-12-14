@@ -1,81 +1,39 @@
-# How to Update Your Website
+# Updating the site
 
-Your website is now modularized! You can easily update papers and projects by editing a single file: **`data.js`**
+The site is one static page, `index.html`, styled by `style.css`. There is no JavaScript and no build step.
 
-## Adding or Updating Papers
+## Adding a paper
 
-Open `data.js` and edit the `papers` array:
+Put the PDF in `papers/`, then copy one `<li class="entry">` block in the Papers section of `index.html` and edit it. Papers are listed newest first.
 
-```javascript
-papers: [
-    {
-        title: "Your Paper Title",
-        authors: "Eashan Gandotra", // or "Eashan Gandotra, Co-Author Name"
-        venue: "Institution/Conference, Year",
-        description: "Brief description of what the paper covers.",
-        pdf: "papers/your-paper-filename.pdf",
-        links: [] // Optional additional links
-    }
-]
+```html
+<li class="entry">
+    <span class="year">2026</span>
+    <div>
+        <h3><a href="papers/your-paper.pdf" target="_blank" rel="noopener">Paper Title</a></h3>
+        <p class="meta">Co-Author, <strong>Eashan Gandotra</strong> <span class="venue">· Venue</span></p>
+        <p>One-paragraph description.</p>
+        <p class="links">
+            <a href="papers/your-paper.pdf" target="_blank" rel="noopener">PDF</a>
+            <a href="https://..." target="_blank" rel="noopener">Code</a>
+        </p>
+    </div>
+</li>
 ```
 
-### Adding Extra Links (Optional)
+For a solo paper, leave out the author names and keep only `<span class="venue">Venue</span>` in the `meta` line.
 
-If you want to add arXiv, code, or other links:
+## Adding a project
 
-```javascript
-links: [
-    {text: "Code", url: "https://github.com/..."},
-    {text: "arXiv", url: "https://arxiv.org/..."}
-]
-```
+Copy one `<li class="entry">` block in the Projects section. Projects leave the year empty (`<span class="year"></span>`) and link to GitHub and, if there is one, a demo.
 
-## Adding Projects
-
-Open `data.js` and add to the `projects` array:
-
-```javascript
-projects: [
-    {
-        title: "ML Techniques Study Guide",
-        description: "A comprehensive guide covering common machine learning techniques and algorithms. Includes practical examples and implementation details in Python.",
-        github: "https://github.com/eashang1/ml-study-guide"
-        // Optional: demo: "https://demo-url.com"
-    }
-]
-```
-
-### Example with Multiple Projects
-
-```javascript
-projects: [
-    {
-        title: "ML Techniques Study Guide",
-        description: "A comprehensive guide covering ML techniques and algorithms with practical examples in Python.",
-        github: "https://github.com/eashang1/ml-study-guide"
-    },
-    {
-        title: "Competition Math Solver",
-        description: "An automated solver for olympiad-style math problems using symbolic computation.",
-        github: "https://github.com/eashang1/math-solver",
-        demo: "https://math-solver-demo.com"
-    }
-]
-```
-
-## File Structure
+## Files
 
 ```
-eashang1.github.io/
-├── index.html          # Main HTML (don't edit for content updates)
-├── style.css           # Styling (don't edit for content updates)
-├── script.js           # JavaScript logic (don't edit for content updates)
-├── data.js             # ← EDIT THIS FILE to update papers/projects
-├── papers/             # Place your PDF files here
-├── resume/             # Place your resume PDF here
-└── profile.jpg         # Your profile photo
+index.html      the page
+style.css       styling, including dark mode
+papers/         paper PDFs
+resume/         resume.pdf, linked as CV
+profile.jpg     photo
+favicon.svg     tab icon
 ```
-
-## That's It!
-
-Just edit `data.js` and refresh your browser. No need to touch HTML anymore!
