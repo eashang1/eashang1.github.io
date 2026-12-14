@@ -19,13 +19,28 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="page">
+    <a class="skip" href="#research">Skip to research</a>
+
+    <header class="site-header">
+        <div class="page header-row">
+            <a href="#top" class="wordmark">Eashan Gandotra</a>
+            <nav aria-label="Sections">
+                <a href="#research">Research</a>
+                <a href="#writing">Writing</a>
+                <a href="#projects">Projects</a>
+                <a href="resume/resume.pdf" target="_blank" rel="noopener">CV</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page" id="top">
         <header class="intro" id="home">
             <div class="intro-text">
                 <h1>Eashan Gandotra</h1>
-                <p>I'm a quantitative researcher at Chicago Trading Company, where I build mathematical and statistical models for pricing and trading options. Most of my work is in numerical methods and model fitting, making models that match noisy market data and stay stable enough to run in production.</p>
-                <p>I'm interested in numerical analysis, statistical learning, and the interpretability and safety of AI systems. Outside of work I take part in AI safety research sprints run by Apart Research, most recently building an activation probe that tells which instruction an AI agent is acting on.</p>
-                <p>I studied math and computing at Georgia Tech and spent a semester at Budapest Semesters in Mathematics, focusing on combinatorics and graph theory. Away from the desk, I run along Chicago's lakefront, play rec volleyball, try new restaurants (@eashang1 on Beli) and ferment peppers for my own hot sauce.</p>
+                <p>I'm a quantitative researcher at Chicago Trading Company, where I develop mathematical and statistical models to price and trade options. My work focuses on numerical methods, volatility modeling and risk analysis.</p>
+                <p>I like hard problems and picking up new areas of math and computing. Lately, I've been exploring data science and LLM research through <a href="#research">research hackathons</a> run by Apart Research.</p>
+                <p>I studied math and computing at Georgia Tech and spent a semester at Budapest Semesters in Mathematics, where I focused on combinatorics and graph theory.</p>
+                <p>Outside of work, I enjoy reading fantasy novels, running along Chicago's lakefront, traveling, cooking and exploring new restaurants (@eashang1 on Beli).</p>
                 <ul class="contact">
                     <li><a href="mailto:eashang1@gmail.com">Email</a></li>
                     <li><a href="resume/resume.pdf" target="_blank" rel="noopener">CV</a></li>
@@ -39,6 +54,7 @@
         </header>
 
         <section id="research">
+            <span id="papers" class="anchor-alias"></span>
             <h2>Research</h2>
             <ol class="papers">
                 <li class="paper">
@@ -142,5 +158,7 @@
     <footer class="page site-footer">
         <p>Last updated December 2026.</p>
     </footer>
+
+    <script src="nav.js" defer></script>
 </body>
 </html>

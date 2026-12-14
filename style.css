@@ -72,7 +72,7 @@ a:focus-visible {
     grid-template-columns: minmax(0, 1fr) 190px;
     gap: 3rem;
     align-items: start;
-    padding-top: 5.5rem;
+    padding-top: 4rem;
     padding-bottom: 3.5rem;
 }
 
@@ -289,4 +289,96 @@ h3 a { text-decoration: none; }
         aspect-ratio: auto;
         max-width: 420px;
     }
+}
+
+/* Top tabs */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+.anchor-alias {
+    display: block;
+    height: 0;
+}
+
+.skip {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 20;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    background: var(--paper);
+    padding: 0.4rem 0.7rem;
+}
+
+.skip:focus { top: 0.75rem; }
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 3.5rem;
+}
+
+.wordmark {
+    font-weight: 500;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.site-header.hide-name .wordmark {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.site-header nav {
+    display: flex;
+    align-self: stretch;
+    gap: 1.75rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+}
+
+.site-header nav a {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.site-header nav a:hover { color: var(--ink); }
+
+.site-header nav a[aria-current] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wordmark { transition: none; }
+}
+
+@media (max-width: 680px) {
+    .wordmark { display: none; }
+    .header-row { justify-content: center; }
+    .site-header nav { gap: 1.4rem; }
 }

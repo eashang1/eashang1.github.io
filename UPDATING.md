@@ -1,6 +1,6 @@
 # Updating the site
 
-The site is one static page, `index.html`, styled by `style.css`. There is no JavaScript and no build step.
+The site is one static page, `index.html`, styled by `style.css`. The only script is `nav.js`, which underlines the tab for the section in view. There is no build step.
 
 ## Adding a research paper
 
@@ -36,6 +36,7 @@ Writing and Projects are short lists. Copy one `<li>` in the right list and edit
 ```
 index.html      the page
 style.css       styling, including dark mode
+nav.js          highlights the current tab
 papers/         paper PDFs
 images/         one figure per research paper
 resume/         resume.pdf, linked as CV
